@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Барбершоп</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Стили для модального окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>BARBERSHOP</h1>
+        <a href="#book" class="booking">Записаться</a>
+    </header>
+
+    <!-- Модальное окно для записи -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Запись на услугу</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" required />
+                </div>
+                <div class="form-group">
+                    <label for="phone">Номер телефона:</label>
+                    <input type="tel" id="phone" name="phone" required />
+                </div>
+                <div class="form-group">
+                    <label for="service">Услуга:</label>
+                    <select id="service" name="service" required>
+                        <option value="">Выберите услугу</option>
+                        <option value="main">Основные услуги</option>
+                        <option value="shave">Бритье</option>
+                        <option value="combo">Комплекс</option>
+                    </select>
+                </div>
+                <div class="form-group" id="subServiceContainer" style="display:none;">
+                    <label for="subService">Подуслуга:</label>
+                    <select id="subService" name="subService" required></select>
+                </div>
+                <button type="submit" class="button">Записаться</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Открытие и закрытие модального окна
+        const modal = document.getElementById("bookingModal");
+        const btn = document.querySelector(".booking");
+        const span = document.getElementsByClassName("close")[0];
+
+        btn.onclick = function () {
+            modal.style.display = "block";
+        }
+
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Динамическое изменение подуслуг
+        const serviceSelect = document.getElementById("service");
+        const subServiceSelect = document.getElementById("subService");
+        const subServiceContainer = document.getElementById("subServiceContainer");
+
+        const services = {
+            main: [
+                { value: "maleCut", text: "Стрижка мужская" },
+                { value: "complexCut", text: "Стрижка любой сложности" },
+                { value: "clipperCut", text: "Стрижка под машинку" },
+                { value: "kidsCut", text: "Стрижка для детей до 12 лет" }
+            ],
+            shave: [
+                { value: "beardModeling", text: "Моделирование бороды" },
+                { value: "royalShave", text: "Королевское бритье" }
+            ],
+            combo: [
+                { value: "fatherSonCut", text: "Стрижка отца и сына" },
+                { value: "maleCutBeard", text: "Стрижка и моделирование бороды" }
+            ]
+        };
+
+        serviceSelect.onchange = function () {
+            const selectedService = this.value;
+            subServiceSelect.innerHTML = ""; // Очистить предыдущие подуслуги
+            subServiceContainer.style.display = selectedService ? "block" : "none";
+
+            if (selectedService) {
+                services[selectedService].forEach(sub => {
+                    const option = document.createElement("option");
+                    option.value = sub.value;
+                    option.textContent = sub.text;
+                    subServiceSelect.appendChild(option);
+                });
+            }
+        };
+
+        // Обработка отправки формы
+        document.getElementById("bookingForm").onsubmit = function (e) {
+            e.preventDefault(); // Остановить отправку формы
+            alert("Запись успешно выполнена!\nИмя: " + document.getElementById("name").value +
+                "\nТелефон: " + document.getElementById("phone").value +
+                "\nУслуга: " + serviceSelect.options[serviceSelect.selectedIndex].text +
+                "\nПодуслуга: " + subServiceSelect.options[subServiceSelect.selectedIndex].text);
+            modal.style.display = "none"; // Закрыть модальное окно
+        }
+    </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STRITH BARBERSHOP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      STRITH
+      <small>BARBERSHOP</small>
+    </div>
+    <nav>
+      <a href="#price ">Прайс</a>
+      <a href="#about">О Нас</a>
+       <a href="book.html" class="booking">Записаться</a>
+    </nav>
+  </header>
+<div class="banner">
+  <img src="12.jpg" alt="Фон" class="background" />
+  <div class="content">
+    <img src="222.png" alt="Логотип" class="logo" />
+    <div class="text">
+      <h1>STRITH BARBERSHOP - стрижем и бреем с характером.</h1>
+      <div class="animated-text">
+  <p>✂️ Безупречные стрижки.</p>
+  <p>🧔 Оформление бороды.</p>
+  <p>🥃 Правильная атмосфера и сервис.</p>
+
+</div>
+
+    </div>
+    
+  </div>
+    
+</div>
+<section class="tagline-block">
+  <div class="tagline-wrap">
+    <p class="tagline">Ничего лишнего. Только ты и твой новый образ. Ждем в кресле</p>
+  </div>
+</section>
+
+ <main id="price" class="price-page">
+    <section class="price-hero">
+      <div class="hero-inner">
+        <h1>Прайс — услуги STRITH</h1>
+        <p class="subtitle">Выбери категорию: основные, бритье или комплекс</p>
+
+        <div class="tabs" role="tablist" aria-label="Категории услуг">
+          <button class="tab-btn active" data-target="main" role="tab" aria-selected="true">Основные</button>
+          <button class="tab-btn" data-target="shave" role="tab">Бритье</button>
+          <button class="tab-btn" data-target="combo" role="tab">Комплекс</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-content">
+      <div class="tab-content" id="main">
+        <div class="price-grid">
+          <article class="service-card">
+            <h3>Стрижка мужская</h3>
+            <div class="price">1 700 ₽</div>
+            <p class="desc">Стрижка любой сложности с использованием ножниц и машинки (40−50 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка под машинку с одной насадкой</h3>
+            <div class="price">1 200 ₽</div>
+            <p class="desc">Стрижка машинкой с использование 1−2 насадок (25−30 мин)</p>
+          </article>
+
+          <article class="service-card">
+                        <h3>Стрижка машинкой несколько насадок</h3>
+            <div class="price">900 ₽</div>
+            <p class="desc">Экономичная и быстрая — для аккуратного результата.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Детская стрижка (до 12 лет)</h3>
+            <div class="price">1 200 ₽</div>
+            <p class="desc">Любая стрижка для самых маленьких клиентов. До 12 лет (35−40 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Удлиненная мужская стрижка</h3>
+            <div class="price">1 800 ₽</div>
+            <p class="desc">Работа с длиной, текстурированием и укладкой.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="shave">
+        <div class="price-grid">
+          <article class="service-card">
+            <h3>Моделирование бороды</h3>
+            <div class="price">1 100 ₽</div>
+            <p class="desc">Придание бороде формы с использованием опасной бритвы. Косметический комплекс по уходу за бородой и кожей (30−40 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка усов и бороды</h3>
+            <div class="price">1 000 ₽</div>
+            <p class="desc">Подравняем бороду и усы при помощи ножниц и машинки (20-25 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Королевское бритьё головы</h3>
+            <div class="price">1 700 ₽</div>
+            <p class="desc">Полная чистка головы и уход после бритья.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Королевское бритьё</h3>
+            <div class="price">1 800 ₽</div>
+            <p class="desc">Классическое горячее бритьё с применением премиальных средств.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="combo">
+        <div class="price-grid">
+          <article class="service-card">
+            <h3>Стрижка отца и сына</h3>
+            <div class="price">2 500 ₽</div>
+            <p class="desc">60 минут — семейный пакет.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Мужская стрижка + камуфляж</h3>
+            <div class="price">2 100 ₽</div>
+            <p class="desc">60 минут — маскирующие техники и укладка.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка мужская и моделирование бороды</h3>
+            <div class="price">2 300 ₽</div>
+            <p class="desc">60 минут — полный образ.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка мужская + стрижка усов и бороды</h3>
+            <div class="price">2 100 ₽</div>
+            <p class="desc">60 минут — полный уход за волосами и бородой.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка друг + друг у одного мастера</h3>
+            <div class="price">2 500 ₽</div>
+            <p class="desc">Два друга у одного мастера — экономия времени и отличный результат.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Моделирование бороды и горячий воск</h3>
+            <div class="price">1 500 ₽</div>
+            <p class="desc">Сочетание моделирования и горячей депиляции для идеального контура.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- фиксированная кнопка записаться -->
+ <main id="about" >
+ <section class="about-section">
+    <div class="about-content">
+        <h2>О нас</h2>
+        <p>Добро пожаловать в STRITH — барбершоп, где стиль и качество встречаются! Мы не просто стрижем волосы, мы создаем образы, которые подчеркивают вашу индивидуальность. В нашем уютном пространстве каждый клиент чувствует себя как дома.</p>
+
+        <p>Наша команда профессиональных барберов — это настоящие мастера своего дела. Они знают, как сделать так, чтобы вы выглядели на все 100% и при этом чувствовали себя комфортно. Мы используем только лучшие инструменты и косметику, чтобы каждая стрижка была идеальной.</p>
+
+        <p>Но STRITH — это не только о стрижках и укладках. Это место, где можно расслабиться, пообщаться с друзьями или просто насладиться атмосферой творчества и вдохновения. Мы верим, что каждый визит к нам — это возможность не только обновить свой стиль, но и получить заряд положительных эмоций.</p>
+
+        <p>Приходите в STRITH и откройте для себя мир качественного барберинга. Мы ждем вас!</p>
+    </div>
+</section>
+ <a href="#book" class="floating-book">Записаться</a>
+</main>
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const target = btn.dataset.target;
+      document.querySelectorAll('.tab-content').forEach(c=>{
+        if (c.id === target) c.classList.remove('hidden');
+        else c.classList.add('hidden');
+      });
+    });
+  });
+
+  window.addEventListener('DOMContentLoaded', ()=> {
+    const first = document.querySelector('.tab-btn');
+    if(first) first.click();
+  });
+</script>
+ 
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STRITH BARBERSHOP — Прайс</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-logo">
+      STRITH
+      <small>BARBERSHOP</small>
+    </div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="price.html" class="active">Прайс</a>
+      <a href="index.html#book" class="booking">Записаться</a>
+    </nav>
+  </header>
+
+  <main class="price-page">
+    <section class="price-hero">
+      <div class="hero-inner">
+        <h1>Прайс — услуги STRITH</h1>
+        <p class="subtitle">Выбери категорию: основные, бритье или комплекс</p>
+
+        <div class="tabs" role="tablist" aria-label="Категории услуг">
+          <button class="tab-btn active" data-target="main" role="tab" aria-selected="true">Основные</button>
+          <button class="tab-btn" data-target="shave" role="tab">Бритье</button>
+          <button class="tab-btn" data-target="combo" role="tab">Комплекс</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-content">
+      <div class="tab-content" id="main">
+        <div class="price-grid">
+          <article class="service-card">
+            <h3>Стрижка мужская</h3>
+            <div class="price">1 700 ₽</div>
+            <p class="desc">Стрижка любой сложности с использованием ножниц и машинки (40−50 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка под машинку с одной насадкой</h3>
+            <div class="price">1 200 ₽</div>
+            <p class="desc">Стрижка машинкой с использование 1−2 насадок (25−30 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка машинкой несколько насадок</h3>
+            <div class="price">900 ₽</div>
+            <p class="desc">Экономичная и быстрая — для аккуратного результата.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Детская стрижка (до 12 лет)</h3>
+            <div class="price">1 200 ₽</div>
+            <p class="desc">Любая стрижка для самых маленьких клиентов. До 12 лет (35−40 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Удлиненная мужская стрижка</h3>
+            <div class="price">1 800 ₽</div>
+            <p class="desc">Работа с длиной, текстурированием и укладкой.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="shave">
+        <div class="price-grid">
+          <article class="service-card">
+            <h3>Моделирование бороды</h3>
+            <div class="price">1 100 ₽</div>
+            <p class="desc">Придание бороде формы с использованием опасной бритвы. Косметический комплекс по уходу за бородой и кожей (30−40 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка усов и бороды</h3>
+            <div class="price">1 000 ₽</div>
+            <p class="desc">Подравняем бороду и усы при помощи ножниц и машинки (20-25 мин)</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Королевское бритьё головы</h3>
+            <div class="price">1 700 ₽</div>
+            <p class="desc">Полная чистка головы и уход после бритья.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Королевское бритьё</h3>
+            <div class="price">1 800 ₽</div>
+            <p class="desc">Классическое горячее бритьё с применением премиальных средств.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="tab-content hidden" id="combo">
+        <div class="price-grid">
+          <article class="service-card">
+            <h3>Стрижка отца и сына</h3>
+            <div class="price">2 500 ₽</div>
+            <p class="desc">60 минут — семейный пакет.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Мужская стрижка + камуфляж</h3>
+            <div class="price">2 100 ₽</div>
+            <p class="desc">60 минут — маскирующие техники и укладка.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка мужская и моделирование бороды</h3>
+            <div class="price">2 300 ₽</div>
+            <p class="desc">60 минут — полный образ.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка мужская + стрижка усов и бороды</h3>
+            <div class="price">2 100 ₽</div>
+            <p class="desc">60 минут — полный уход за волосами и бородой.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Стрижка друг + друг у одного мастера</h3>
+            <div class="price">2 500 ₽</div>
+            <p class="desc">Два друга у одного мастера — экономия времени и отличный результат.</p>
+          </article>
+
+          <article class="service-card">
+            <h3>Моделирование бороды и горячий воск</h3>
+            <div class="price">1 500 ₽</div>
+            <p class="desc">Сочетание моделирования и горячей депиляции для идеального контура.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="index.html#book" class="floating-book">Записаться</a>
+
+<script>
+  // табы
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const target = btn.dataset.target;
+      document.querySelectorAll('.tab-content').forEach(c=>{
+        if (c.id === target) c.classList.remove('hidden'); else c.classList.add('hidden');
+      });
+    });
+  });
+  // установить первую вкладку по умолчанию
+  window.addEventListener('DOMContentLoaded', ()=> {
+    const first = document.querySelector('.tab-btn');
+    if(first) first.click();
+  });
+</script>
+</body>
+</html>
+
+
+/* styles.css */
+
+body {
+  margin: 0;
+  background-color: #2e2e2e; /* темно-серый фон */
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  height: 100vh;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #1e1e1e;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-sizing: border-box;
+  user-select: none;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+  cursor: default;
+  letter-spacing: 2px;
+}
+
+.logo small {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin-top: 2px;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 38px;
+  font-weight: 600;
+  font-size: 16px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 24px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+nav a:hover {
+  background-color: #ff7f00;
+  color: #2e2e2e;
+}
+
+nav a.booking {
+  border: 2px solid white;
+  padding: 6px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+nav a.booking:hover {
+  background-color: white;
+  color: #2e2e2e;
+  border-color: #ff7f00;
+}
+
+.banner {
+  position: relative;
+  width: 100%;
+  height: 800px;
+  overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+
+  margin-top: 80px; /* Отступ вниз, равный высоте шапки меню */
+}
+
+  .banner img.background {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+ .banner .content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-left: 30px;
+  }
+
+  .banner .content img.logo {
+    height: 600px; /* размер логотипа */
+    margin-right: 20px;
+  }
+
+  .banner .content .text {
+    max-width: 500px;
+    font-weight: 400;
+  }
+
+  .banner .content .text h1 {
+    margin: 0 0 60px 0;
+    font-size: 40px;
+    color: #ffffff;
+  }
+
+  .banner .content .text p {
+    margin: 3px 0;
+    font-size: 24px;
+  }
+  .btn-signup {
+  margin-top: 40px;
+  padding: 12px 30px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #ff6600;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-signup:hover {
+  background-color: #e65c00;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(230, 92, 0, 0.3);
+}
+
+.animated-text p {
+  font-size: 30px;
+  margin: 0 20px 40px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+}
+
+/* Чтобы каждый абзац появлялся с небольшой задержкой */
+.animated-text p:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.animated-text p:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.animated-text p:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+/* ====== Прайс-страница ====== */
+.price-page { padding-top: 120px; min-height: 100vh; background: linear-gradient(180deg,#232323 0%, #1b1b1b 100%); color: #fff; }
+
+.price-hero {
+  padding: 40px 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+.price-hero .hero-inner { max-width: 1100px; width: 100%; text-align: center; }
+.price-hero h1 { margin: 0; font-size: 36px; letter-spacing: 1px; }
+.price-hero .subtitle { margin: 8px 0 18px; color: #d6d6d6; }
+
+/* Табы */
+.tabs { display: inline-flex; gap: 10px; background: rgba(255,255,255,0.03); padding: 8px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.6); }
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #d0d0d0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all .25s ease;
+}
+.tab-btn.active {
+  background: linear-gradient(90deg,#ff7f00,#ff6600);
+  color: #1b1b1b;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255,110,40,0.18);
+}
+
+/* Контент прайса */
+.price-content { max-width: 1100px; margin: 30px auto 80px; padding: 0 20px; }
+.price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.service-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 18px;
+  border-radius: 14px;
+  transition: transform .25s ease, box-shadow .25s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+}
+.service-card h3 { margin: 0 0 8px 0; font-size: 18px; color: #fff; }
+.service-card .price { font-weight: 800; color: #ffb07a; font-size: 18px; margin-bottom: 8px; }
+.service-card .desc { margin: 0; color: #d0d0d0; font-size: 14px; }
+
+/* скрытые табы */
+.hidden { display: none; }
+
+/* фиксированная кнопка записаться */
+.floating-book {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  background: linear-gradient(90deg,#ff7f00,#ff6600);
+  color: #1b1b1b;
+  padding: 14px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 12px 36px rgba(255,110,40,0.18);
+  transition: transform .18s ease;
+  z-index: 1200;
+}
+.floating-book:hover { transform: translateY(-6px); }
+
+/* адаптив */
+@media (max-width: 900px) {
+  .price-grid { grid-template-columns: 1fr; }
+  .price-hero h1 { font-size: 26px; }
+  .tabs { gap: 8px; padding: 6px; }
+}
+.tagline-block{ width:100%; padding:48px 20px; box-sizing:border-box; display:flex; justify-content:center; background:transparent; }
+.tagline-wrap{ max-width:1100px; width:100%; display:flex; justify-content:center; }
+.tagline{ margin:0; font-size:20px; font-weight:700; color:transparent;
+  background:linear-gradient(90deg,#fff 0%,#ffd0a0 60%,#ff7f00 100%);
+  -webkit-background-clip:text; background-clip:text; position:relative; padding-left:14px; animation:fadeInUp .9s both;
+}
+.tagline::before{ content:""; width:8px; height:42px; display:inline-block; margin-right:12px; border-radius:6px;
+  background:linear-gradient(180deg,#ff7f00,#ff6600); box-shadow:0 8px 20px rgba(255,110,40,0.18); vertical-align:middle;}
+@media(max-width:900px){ .tagline{ font-size:18px } .tagline::before{ height:34px; width:6px; margin-right:10px; } }
+.about-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    color: white;
+    height: 700px; /* Увеличиваем высоту секции */
+}
+
+.about-section::before {
+    content: ""; /* Создаем пустой контент для псевдоэлемента */
+    position: absolute; /* Абсолютное позиционирование */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('5.jpg'); /* Фоновое изображение */
+    background-size: cover; /* Заполнение фона */
+    background-position: center; /* Центрирование изображения */
+    opacity: 0.2; /* Уровень прозрачности (20%) */
+    z-index: -1; /* Помещаем псевдоэлемент позади текста */
+}
+
+.about-content {
+    max-width: 1000px; /* Максимальная ширина блока с текстом */
+    background-color: rgba(0, 0, 0, 0.7); /* Полупрозрачный черный фон для текста */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.about-content h2 {
+    font-size: 2em; /* Размер заголовка */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+.about-content p {
+    font-size: 1.1em; /* Размер текста */
+    line-height: 1.6; /* Межстрочный интервал */
+    margin-bottom: 15px; /* Отступ между абзацами */
+}
+ .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding-top: 60px;
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+   
